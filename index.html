@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roman Numeral Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-white rounded-lg shadow-md p-6 w-80">
+
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-lg font-bold text-gray-800">Calculator</h1>
+      <div class="flex items-center gap-2">
+        <span id="labelNumerical" class="text-sm font-medium text-blue-600">Numerical</span>
+        <button id="toggleBtn" onclick="toggleMode()"
+          class="w-12 h-6 bg-gray-300 rounded-full relative transition-colors duration-200">
+          <span id="toggleThumb"
+            class="absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200">
+          </span>
+        </button>
+        <span id="labelRoman" class="text-sm font-medium text-gray-400">Roman</span>
+      </div>
+    </div>
+
+    <div class="bg-gray-900 rounded p-3 mb-4 text-right min-h-[64px] flex flex-col justify-between">
+      <div id="expression" class="text-gray-400 text-sm min-h-[18px]">&nbsp;</div>
+      <div id="display" class="text-white text-2xl font-mono font-bold break-all">0</div>
+    </div>
+
+    <div id="romanPad" class="hidden mb-3">
+      <div class="grid grid-cols-4 gap-2 mb-2">
+        <button class="btn-roman" onclick="inputRoman('M')">M</button>
+        <button class="btn-roman" onclick="inputRoman('D')">D</button>
+        <button class="btn-roman" onclick="inputRoman('C')">C</button>
+        <button class="btn-roman" onclick="inputRoman('L')">L</button>
+        <button class="btn-roman" onclick="inputRoman('X')">X</button>
+        <button class="btn-roman" onclick="inputRoman('V')">V</button>
+        <button class="btn-roman" onclick="inputRoman('I')">I</button>
+        <button class="btn-op" onclick="backspace()">&#x232B;</button>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <button class="btn-op" onclick="inputOperator('+')">+</button>
+        <button class="btn-op" onclick="inputOperator('-')">&#x2212;</button>
+        <button class="btn-op" onclick="inputOperator('*')">&#xD7;</button>
+        <button class="btn-op" onclick="inputOperator('/')">&#xF7;</button>
+      </div>
+    </div>
+
+    <div id="arabicPad">
+      <div class="grid grid-cols-4 gap-2">
+        <button class="btn-num" onclick="inputDigit('7')">7</button>
+        <button class="btn-num" onclick="inputDigit('8')">8</button>
+        <button class="btn-num" onclick="inputDigit('9')">9</button>
+        <button class="btn-op"  onclick="inputOperator('/')">&#xF7;</button>
+
+        <button class="btn-num" onclick="inputDigit('4')">4</button>
+        <button class="btn-num" onclick="inputDigit('5')">5</button>
+        <button class="btn-num" onclick="inputDigit('6')">6</button>
+        <button class="btn-op"  onclick="inputOperator('*')">&#xD7;</button>
+
+        <button class="btn-num" onclick="inputDigit('1')">1</button>
+        <button class="btn-num" onclick="inputDigit('2')">2</button>
+        <button class="btn-num" onclick="inputDigit('3')">3</button>
+        <button class="btn-op"  onclick="inputOperator('-')">&#x2212;</button>
+
+        <button class="btn-num" onclick="inputDigit('0')">0</button>
+        <button class="btn-num" onclick="inputDecimal()">.</button>
+        <button class="btn-op"  onclick="backspace()">&#x232B;</button>
+        <button class="btn-op"  onclick="inputOperator('+')">+</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2 mt-2">
+      <button class="btn-clear" onclick="clearAll()">C</button>
+      <button class="btn-clear" onclick="clearEntry()">CE</button>
+      <button class="btn-equals" onclick="calculate()">=</button>
+    </div>
+
+    <div id="errorMsg" class="hidden mt-3 text-center text-sm text-red-600 bg-red-50 border border-red-200 rounded p-2"></div>
+
+  </div>
+
+<script src="converter.js"></script>
+<script src="toggle.js"></script>
+<script src="input.js"></script>
+<script src="computations.js"></script>
+<script src="display.js"></script>
+</body>
+</html>
